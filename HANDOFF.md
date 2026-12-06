@@ -48,3 +48,6 @@ The public repository starts from a reviewed source snapshot with fresh Git
 history. Both main and dev require pull requests and passing checks. Native
 secret scanning, push protection, and private vulnerability reporting complement
 the CI checks. CodeQL analyzes Python and JavaScript on pushes, PRs, and weekly.
+The init and analyze steps stay on one action SHA: init stamps a config with
+its version, and analyze rejects a config from any other version. Dependabot
+groups `github/codeql-action` updates so those pins move in one pull request.

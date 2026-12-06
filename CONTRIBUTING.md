@@ -171,7 +171,7 @@ Two of those new assertions will fail, on purpose:
 
 ```
 FAIL  HANDOFF.md mentions the "Sparkline" card type
-FAIL  README.md and HANDOFF.md both say 796 assertions (they say [773])
+FAIL  README.md and HANDOFF.md both say 799 assertions (they say [776])
 ```
 
 That is the documentation guard, not a bug in your module. Add the card type to

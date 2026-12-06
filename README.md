@@ -70,7 +70,7 @@ wf/
   ui/                  the Qt interface
 modules/<id>/          one folder per card type - module.json + 4 fragments
 shell/                 fragments included on every board
-tests.py               773 assertions
+tests.py               776 assertions
 install.py             venv + PySide6 + test run + launchers
 update.py, updates/    updater with backup and automatic rollback
 widgetforge.spec       PyInstaller spec for a standalone exe (never built)
