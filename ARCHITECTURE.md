@@ -307,7 +307,7 @@ wf/ui/condition.py    299   the condition builder widget
 wf/ui/output.py       119   the four-pane output drawer
 wf/ui/dialogs.py      279   board settings, shortcuts, paste panel, update set
 wf/ui/main_window.py 1053   assembles everything and owns the board
-tests.py             1440   776 assertions
+tests.py             1440   775 assertions
 ```
 
 ### `wf/model.py` — the board, Qt-free
@@ -510,11 +510,11 @@ glyph renders as a tofu box.
 
 `tests.py` is one flat script, not a framework. `ok(condition, label)` and
 `raises(fn, label, needle)`; it prints `N passed, M failed` and exits non-zero
-on any failure. 776 assertions in 29 sections.
+on any failure. 775 assertions in 29 sections.
 
 Run it with `QT_QPA_PLATFORM=offscreen`. The interface section skips cleanly
 when PySide6 is missing, so the compiler can still be tested without it — that
-path is real, and gives 660 of the 776.
+path is real, and gives 659 of the 775.
 
 Sections, in file order: modules · a full board · ES5/Rhino · layout · only
 what you use · guards · settings · update set · offline only · slug · contracts
