@@ -954,23 +954,22 @@ ok(wfboards.safe_stem('control-room') == 'control-room',
 
 
 # ------------------------------------------------------------ documentation
-# The docs are for whoever picks this up next, quite possibly an agent with no
-# context at all, and a confidently wrong document is worse than no document.
+# The docs are for whoever picks this up next, and a confidently wrong
+# document is worse than no document.
 # Everything checkable is checked: paths that are named must exist, paths said
 # to be gone must be gone, and shortcuts written down must actually be bound.
 _DOCS = {}
-for _name in ('README.md', 'DEPLOY.md', 'HANDOFF.md', 'CLAUDE.md',
+for _name in ('README.md', 'DEPLOY.md', 'HANDOFF.md',
               'ARCHITECTURE.md', 'CONTRIBUTING.md'):
     _p = os.path.join(wf.HERE, _name)
     ok(os.path.isfile(_p), 'the tree ships %s' % _name)
     if os.path.isfile(_p):
         _DOCS[_name] = open(_p, encoding='utf-8').read()
 
-# CLAUDE.md is the entry point an agent reads first; every document it hands
-# off to has to be there.
+# README.md is the entry point; every document it hands off to has to be there.
 for _name in ('ARCHITECTURE.md', 'CONTRIBUTING.md', 'HANDOFF.md', 'DEPLOY.md'):
-    ok(_name in _DOCS.get('CLAUDE.md', ''),
-       'CLAUDE.md points at %s' % _name)
+    ok(_name in _DOCS.get('README.md', ''),
+       'README.md points at %s' % _name)
 
 # Any repo-relative path written in a code span in the docs must resolve.
 # Anchored on the paths that actually exist in this tree so prose like
