@@ -1382,6 +1382,31 @@ else:
     _win.close()
 
 
+# ------------------------------------------------------------- codeql pins
+# init writes a config file stamped with its own action version. analyze
+# refuses to load a config from any other version, so a pull request that
+# bumps only one of the two steps fails both language jobs before any query
+# runs. Dependabot treats the steps as separate dependencies; the group in
+# dependabot.yml is what keeps the next bump in one pull request.
+_wf_dir = os.path.join(wf.HERE, '.github', 'workflows')
+_codeql_pins = []
+for _fn in sorted(os.listdir(_wf_dir)):
+    if not _fn.endswith(('.yml', '.yaml')):
+        continue
+    with open(os.path.join(_wf_dir, _fn), encoding='utf-8') as _fh:
+        _codeql_pins.extend(re.findall(
+            r'github/codeql-action/[A-Za-z0-9_-]+@([0-9a-f]{40})', _fh.read()))
+ok(len(_codeql_pins) >= 2,
+   'the workflows pin CodeQL init and analyze (%d pins)' % len(_codeql_pins))
+ok(len(set(_codeql_pins)) == 1,
+   'every github/codeql-action step uses the same SHA (%s)'
+   % (sorted(set(_codeql_pins)) or 'none'))
+_dep_cfg = open(os.path.join(wf.HERE, '.github', 'dependabot.yml'),
+                encoding='utf-8').read()
+ok('github/codeql-action/*' in _dep_cfg,
+   'dependabot groups github/codeql-action updates so the pins cannot split')
+
+
 # ------------------------------------------------- the count in the docs
 # README.md and HANDOFF.md both state how many assertions this suite has, and
 # a number in a document rots the moment nobody checks it. This is the last
