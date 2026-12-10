@@ -17,10 +17,9 @@ against a live instance: **[DEPLOY.md](DEPLOY.md)**.
 
 | Document | What it is for |
 |---|---|
-| **[CLAUDE.md](CLAUDE.md)** | Start here if you are changing the code — the rules, how to run it, and the traps that have already bitten. Written for an agent picking this up cold. |
+| **[HANDOFF.md](HANDOFF.md)** | Start here if you are changing the code. The rules, how to run it, decisions made and rejected, and what is still unverified. |
 | **[ARCHITECTURE.md](ARCHITECTURE.md)** | How it works: the compile pipeline, every data shape, the module map, the signal graph. |
-| **[CONTRIBUTING.md](CONTRIBUTING.md)** | Recipes: add a card type, add a field type, change the grid, write a test, ship a version. |
-| **[HANDOFF.md](HANDOFF.md)** | Why it is the way it is. Decisions made, decisions rejected, and what is still unverified. |
+| **[CONTRIBUTING.md](CONTRIBUTING.md)** | Recipes: add a card type, add a field type, change the grid, write a test, ship a version. The debugging section lists traps that have already come up. |
 | **[DEPLOY.md](DEPLOY.md)** | Install, run, get a board into ServiceNow, troubleshoot on Windows. |
 
 The builder is entirely offline. It never contacts a ServiceNow instance — you

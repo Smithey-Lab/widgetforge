@@ -1,6 +1,6 @@
 # WidgetForge — how to change it
 
-Recipes for the things people actually need to do. Read `CLAUDE.md` for the
+Recipes for the things people actually need to do. Read `HANDOFF.md` for the
 rules and `ARCHITECTURE.md` for how the pieces fit; this is the how-to.
 
 Every recipe here ends the same way, so it is stated once:

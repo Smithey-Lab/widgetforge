@@ -6,8 +6,8 @@ server script, client controller, HTML template, CSS.
 
 Everything runs locally. Nothing leaves your machine.
 
-Changing the code rather than using it? `CLAUDE.md`, then `ARCHITECTURE.md` and
-`CONTRIBUTING.md`.
+Changing the code rather than using it? Start with `HANDOFF.md`, then
+`ARCHITECTURE.md` and `CONTRIBUTING.md`.
 
 ---
 
